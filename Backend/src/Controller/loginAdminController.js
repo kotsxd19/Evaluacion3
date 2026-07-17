@@ -9,6 +9,10 @@ const LoginAdminController = {};
 
 LoginAdminController.login = async ( req, res) => {
     try{
+
+
+        const {email, password} = req.body
+        
         const userfound = await AdminModel.findOne({email})
 
         if(!userfound){

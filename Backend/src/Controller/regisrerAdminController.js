@@ -51,6 +51,10 @@ registrerAdminControler.registrer = async(req, res) => {
         
         res.cookie("verificationTokenCookie", tokenCode, { maxAge: 15 * 60 * 1000})
 
+
+                console.log("log"+config.email.user_email)
+        console.log("log"+config.email.user_password)
+
         const transporter = nodemailer.createTransport({
             service: "gmail",
             auth: {
@@ -58,6 +62,9 @@ registrerAdminControler.registrer = async(req, res) => {
                 pass: config.email.user_password
             }
         })
+
+        
+
 
         const mailOptions = {
             form: config.email.user_email,
@@ -69,7 +76,7 @@ registrerAdminControler.registrer = async(req, res) => {
         transporter.sendMail(mailOptions, (error, info) =>{
             if(error){
                 console.log(error)
-                return res.status(500).json({message: "Error"})
+                return res.status(500).json({message: "Error al mandar"})
             }
             res.status(200).json({message: "Email send"})
         })
@@ -82,11 +89,12 @@ registrerAdminControler.registrer = async(req, res) => {
 
 registrerAdminControler.verifyCode = async (req, res) => {
     try{
+
         const {verificationCode} = req.body
 
         const token = req.cookies.verificationTokenCookie
 
-        const decoded = jsonwebtoken.verify(token, config.JWTsecret)
+        const decoded = jsonwebtoken.verify(token, config.JWT.secret)
 
         const {email, verificationCode: storedCode} = decoded
 

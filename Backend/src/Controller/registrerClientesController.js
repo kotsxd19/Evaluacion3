@@ -86,7 +86,7 @@ registrerClientesControler.verifyCode = async (req, res) => {
 
         const token = req.cookies.verificationTokenCookie
 
-        const decoded = jsonwebtoken.verify(token, config.JWTsecret)
+        const decoded = jsonwebtoken.verify(token, config.JWT.secret)
 
         const {email, verificationCode: storedCode} = decoded
 

@@ -9,6 +9,9 @@ const LoginClientesController = {};
 
 LoginClientesController.login = async ( req, res) => {
     try{
+
+        const {email, password} = req.body
+
         const userfound = await ClienteModel.findOne({email})
 
         if(!userfound){
