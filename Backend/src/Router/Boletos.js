@@ -9,7 +9,7 @@ router.route("/")
 .post(validateAuthCookie(["Admin"]), BoletosController.insertData)
 
 router.route("/:id")
-.put(validateAuthCookie(["Cliente, Admin"]), BoletosController.updateBoletos)
+.put(validateAuthCookie(["Cliente", "Admin"]), BoletosController.updateBoletos)
 .delete(validateAuthCookie(["Admin"]), BoletosController.deleteBoletos)
 
 export default router

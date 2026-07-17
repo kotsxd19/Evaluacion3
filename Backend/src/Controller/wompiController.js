@@ -36,10 +36,10 @@ wompiController.paymentTest = async (req, res) => {
         const {token, formData} = req.body
 
         const response = await fetch(
-            "https://api.wompi.sv/TransaccionCompra/TokenizadaSin3Ds",{
+            "https://api.wompi.sv/TransaccionCompra/TokenizadaSin3DS",{
                 method: "POST",
             headers: {
-                "Content_Type": "application/json",
+                "Content-Type": "application/json",
                 Authorization: `Bearer ${token}`
             },
             body: JSON.stringify(formData)
